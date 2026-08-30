@@ -1,0 +1,119 @@
+{
+  "dataset": {
+    "path": "D:\\workspace\\rd-knowledge-hub\\data\\企业B_材料研发\\模拟数据集_v1.0\\08_问题案例\\cases.csv",
+    "n_cases": 80,
+    "label_counts": {
+      "人": 0,
+      "机": 4,
+      "料": 34,
+      "法": 18,
+      "环": 22,
+      "测": 2
+    }
+  },
+  "rule_only": {
+    "scheme": "关键词规则法（全量，无训练）",
+    "note": "对比基线",
+    "n": 80,
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "per_class": {
+      "机": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "料": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 34
+      },
+      "法": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18
+      },
+      "环": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 22
+      },
+      "测": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    }
+  },
+  "ml_cv_5fold": {
+    "scheme": "StratifiedKFold(5, shuffle=True, random_state=42) 剔除样本数<5的类别",
+    "note": "稀有类 ['机', '测']（含未出现类 ['人']）样本不足，无法纳入标准 5 折分层 CV（每类需 ≥5 条），故剔除后评估",
+    "n": 74,
+    "accuracy": 0.9865,
+    "f1_macro": 0.9856,
+    "per_class": {
+      "料": {
+        "precision": 0.9714,
+        "recall": 1.0,
+        "f1": 0.9855,
+        "support": 34
+      },
+      "法": {
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714,
+        "support": 18
+      },
+      "环": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 22
+      }
+    }
+  },
+  "ml_cv_all_reduced": {
+    "scheme": "StratifiedKFold(2, shuffle=True, random_state=42) 全量（含稀有类）",
+    "note": "折数由 5 降为 2（受最小类样本数约束），用于覆盖稀有类 机/测 的效果参考",
+    "n": 80,
+    "accuracy": 0.9875,
+    "f1_macro": 0.9914,
+    "per_class": {
+      "机": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "料": {
+        "precision": 0.9714,
+        "recall": 1.0,
+        "f1": 0.9855,
+        "support": 34
+      },
+      "法": {
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714,
+        "support": 18
+      },
+      "环": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 22
+      },
+      "测": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      }
+    }
+  }
+}

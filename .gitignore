@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pycache_tmp/
+
+# 本地密钥（云端放 Streamlit Cloud Secrets）
+.streamlit/secrets.toml
+
+# 日志与临时产物
+*.log
+storage/logs/
+storage/reports/
+_qa_test.txt
+knowledge_hub.db
+
+# 离线安装包（云端直接从 PyPI 安装）
+vendor/
+
+# IDE / 系统
+.DS_Store
+Thumbs.db

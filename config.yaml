@@ -1,0 +1,64 @@
+# ============================================================
+# 研发知识中枢 R&D Knowledge Hub —— 全局配置文件
+# 场景：合成革用聚氨酯树脂制造企业（湿法/干法/水性/无溶剂/TPU）
+# 数据源：企业 B 脱敏模拟数据集 v1.0（12 类表 + 研发文档）
+# ============================================================
+
+app:
+  name: "研发知识中枢 R&D Knowledge Hub"
+  version: "2.0.0"
+  db_path: "storage/db/rd_knowledge.db"       # SQLite 知识库路径
+  log_path: "storage/logs/pipeline.log"       # 关键流程日志
+  log_level: "INFO"
+
+# ---------- 数据源路径（企业B模拟数据集，唯一真源，不复制文件） ----------
+data_sources:
+  dataset_dir: "data/企业B_材料研发/模拟数据集_v1.0"
+  products_csv: "data/企业B_材料研发/模拟数据集_v1.0/01_产品主数据/products.csv"
+  projects_csv: "data/企业B_材料研发/模拟数据集_v1.0/02_研发项目/projects.csv"
+  requirements_csv: "data/企业B_材料研发/模拟数据集_v1.0/03_客户需求/requirements.csv"
+  experiments_csv: "data/企业B_材料研发/模拟数据集_v1.0/04_实验记录/experiments.csv"
+  test_results_csv: "data/企业B_材料研发/模拟数据集_v1.0/05_性能测试数据/test_results.csv"
+  batches_csv: "data/企业B_材料研发/模拟数据集_v1.0/06_批次生产记录/batches.csv"
+  process_params_csv: "data/企业B_材料研发/模拟数据集_v1.0/07_工艺参数/process_params.csv"
+  cases_csv: "data/企业B_材料研发/模拟数据集_v1.0/08_问题案例/cases.csv"
+  material_prices_csv: "data/企业B_材料研发/模拟数据集_v1.0/09_成本数据/material_prices.csv"
+  product_costs_csv: "data/企业B_材料研发/模拟数据集_v1.0/09_成本数据/product_costs.csv"
+  standards_csv: "data/企业B_材料研发/模拟数据集_v1.0/10_行业标准/standards.csv"
+  literature_csv: "data/企业B_材料研发/模拟数据集_v1.0/11_公开技术资料/literature.csv"
+  rag_chunks_jsonl: "data/企业B_材料研发/模拟数据集_v1.0/12_AI训练语料/rag_chunks.jsonl"
+  qa_pairs_jsonl: "data/企业B_材料研发/模拟数据集_v1.0/12_AI训练语料/qa_pairs.jsonl"
+  docs_dir: "data/企业B_材料研发/模拟数据集_v1.0"   # 递归发现全部 *.md 研发文档
+
+# ---------- 研究计划表 ----------
+plan:
+  n_candidates: 16                # 每轮生成的候选方案数量
+  weights:                        # 预测成功率三维权重
+    system: 0.5                   # 同产品系列（湿法/水性/无溶剂/TPU/干法）
+    component: 0.3                # 含相同多元醇体系
+    process: 0.2                  # 同溶剂体系
+  batch_execute: 3                # 一键模拟批量执行的行数
+  min_samples_high: 6             # 置信度=高 所需最少历史样本
+  min_samples_mid: 2              # 置信度=中 所需最少历史样本
+
+# ---------- Agent 问答层（默认离线规则兜底；可选 LLM 增强） ----------
+# 密钥不要写在本文件（会随 git 仓库泄露）：
+#   本地运行 -> .streamlit/secrets.toml；云端 -> Streamlit Cloud 的 App Secrets
+#   格式：qa.llm_api_key / email.sender / email.auth_code / email.recipients
+qa:
+  file_server_port: 8790          # 来源文件静态服务端口
+  llm_enabled: true                # true 时调用 LLM 增强回答；调用失败自动降级为离线规则答案
+  llm_provider: "openai"           # openai（OpenAI 兼容协议，DeepSeek 即用此）
+  llm_api_key: ""                  # 密钥放 secrets（勿写此处）
+  llm_base_url: "https://api.deepseek.com/v1"          # DeepSeek OpenAI 兼容端点
+  llm_model: "deepseek-v4-flash"   # DeepSeek V4 Flash（也可改 deepseek-v4-pro）
+  llm_max_tokens: 1024             # 回复最大 token
+  llm_timeout: 15                  # 调用超时（秒），超时/失败自动降级为离线规则答案
+
+# ---------- 研发周报邮件推送（SMTP） ----------
+email:
+  smtp_host: "smtp.qq.com"        # QQ 邮箱 SMTP（SSL）
+  smtp_port: 465
+  sender: ""                       # 发件账号放 secrets（勿写此处）
+  auth_code: ""                    # SMTP 授权码放 secrets（勿写此处）
+  recipients: []                   # 默认收件人放 secrets（勿写此处）

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究计划管理 · UI 重设计稿 v2（线性交互版）</title>
+<style>
+/* ============ 全局 ============ */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#EEF1F5; color:#22303C; }
+.page { max-width:1180px; margin:0 auto; padding:20px 24px 48px; }
+
+/* ============ 顶部标题栏 ============ */
+.topbar { background:linear-gradient(135deg,#16324F 0%,#1B3A5B 55%,#24466B 100%); color:#fff;
+          padding:16px 28px; display:flex; align-items:center; gap:16px; border-radius:12px; }
+.topbar .logo { width:42px; height:42px; border-radius:9px; background:#E8A33D; color:#16324F;
+       display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:800; flex-shrink:0; }
+.topbar .titles { flex:1; min-width:0; }
+.topbar .main { font-size:17px; font-weight:700; letter-spacing:.5px; }
+.topbar .sub { font-size:12px; color:#b8c4dc; margin-top:3px; line-height:1.5; }
+.topbar .ver { font-size:11.5px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+       border-radius:14px; padding:3px 12px; color:#e8eefb; white-space:nowrap; }
+.topbar .ver b { color:#fbbf24; }
+
+/* ============ 主标签 ============ */
+.tabs { display:flex; gap:6px; margin:16px 0 0; }
+.tab { font-size:13px; font-weight:700; padding:8px 20px; border-radius:8px 8px 0 0; cursor:pointer; }
+.tab.on { background:#fff; color:#1B3A5B; border:1px solid #D9E0E8; border-bottom:none; }
+.tab.off { background:#E3E8EF; color:#5B6B79; border:1px solid #D9E0E8; border-bottom:1px solid #D9E0E8; }
+
+/* ============ 内容白卡 ============ */
+.card { background:#fff; border:1px solid #D9E0E8; border-radius:10px; padding:20px 24px; margin-top:14px; }
+
+/* ============ 三步流程条（随操作推进状态变化） ============ */
+.steps { display:flex; align-items:center; gap:0; background:#F4F7FA; border:1px solid #D9E0E8;
+         border-radius:10px; padding:14px 20px; }
+.step { flex:1; display:flex; align-items:center; gap:10px; }
+.step .no { width:28px; height:28px; border-radius:50%; background:#B9C4D0; color:#fff; font-weight:800;
+       display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+.step.done .no { background:#1E7A46; }
+.step.now .no { background:#E8A33D; }
+.step .tt { font-size:13.5px; font-weight:700; color:#22303C; }
+.step .ds { font-size:11px; color:#7A8699; margin-top:2px; }
+.step-arrow { width:40px; text-align:center; color:#B9C4D0; font-size:16px; font-weight:800; flex-shrink:0; }
+
+/* ============ 区块标题 ============ */
+.sec-h { display:flex; align-items:center; gap:8px; margin:18px 0 12px; }
+.sec-h .bar { width:4px; height:16px; background:#1B3A5B; border-radius:2px; }
+.sec-h .t { font-size:15px; font-weight:700; color:#1B3A5B; }
+.sec-h .s { font-size:11.5px; color:#7A8699; margin-left:4px; }
+
+/* ============ 流转条（步骤间状态传递的视觉连接） ============ */
+.flow { display:flex; align-items:center; gap:8px; background:#E8F1FA; border:1px solid #C4DCF2;
+        border-radius:8px; padding:9px 16px; margin-top:12px; font-size:12.5px; color:#2E6DA4; }
+.flow b { color:#1B3A5B; }
+.flow .ok { margin-left:auto; color:#1E7A46; font-weight:800; font-size:12.5px; white-space:nowrap; }
+.flow-done { background:#E6F4EC; border-color:#BFE3CD; color:#1E7A46; }
+
+/* ============ ① 配方推荐 ============ */
+.req-bar { display:flex; align-items:center; gap:10px; background:#F7F9FC; border:1px solid #E2E8F0;
+           border-radius:8px; padding:10px 14px; }
+.req-bar .lb { font-size:12px; color:#5B6B79; white-space:nowrap; }
+.req-bar .sel { flex:1; background:#fff; border:1px solid #B9C4D0; border-radius:6px; padding:8px 12px;
+       font-size:13px; color:#22303C; }
+.req-bar .btn { background:#1B3A5B; color:#fff; border:none; border-radius:6px; padding:9px 20px;
+       font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+
+.reco-list { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.reco { border:1.5px solid #D9E0E8; border-radius:10px; padding:14px 18px; }
+.reco.picked { border-color:#E8A33D; background:#FFFBEF; box-shadow:0 0 0 2px rgba(232,163,61,.25); }
+.reco .r1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.reco .r1 .id { font-size:14px; font-weight:800; color:#1B3A5B; }
+.reco .r1 .pick { font-size:11px; font-weight:800; color:#B07C1F; background:#FFF0E0; border-radius:4px;
+       padding:1px 8px; }
+.tag { font-size:11px; font-weight:700; border-radius:4px; padding:1px 8px; white-space:nowrap; }
+.tag-ok { background:#E6F4EC; color:#1E7A46; border:1px solid #BFE3CD; }
+.tag-person { background:#E8F1FA; color:#2E6DA4; border:1px solid #C4DCF2; }
+.tag-fail { background:#FDECEC; color:#B3261E; border:1px solid #E28A8A; }
+.reco .r2 { font-size:12.5px; color:#3A4756; margin-top:7px; line-height:1.75; }
+.reco .r2 .m { color:#1E7A46; font-weight:700; }
+.reco .r3 { display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap; }
+.reco .r3 .person { font-size:12px; color:#5B6B79; background:#F0F4F8; border-radius:14px;
+       padding:3px 12px; }
+.reco .r3 .person b { color:#2E6DA4; }
+.reco .r3 .acts { margin-left:auto; display:flex; gap:8px; }
+.act { font-size:12px; font-weight:700; border-radius:6px; padding:6px 14px; cursor:pointer;
+       border:1px solid #B9C4D0; background:#fff; color:#3A4756; white-space:nowrap; }
+.act.pri { background:#1B3A5B; border-color:#1B3A5B; color:#fff; }
+.act.picked { background:#E8A33D; border-color:#E8A33D; color:#16324F; }
+
+/* ============ ② 性能预测（排雷） ============ */
+.src-tag { display:inline-flex; align-items:center; gap:6px; background:#F0F4F8; border:1px solid #D9E0E8;
+           border-radius:6px; padding:6px 12px; font-size:12px; color:#5B6B79; margin-bottom:10px; }
+.src-tag b { color:#2E6DA4; }
+.params { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.param { background:#F7F9FC; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; }
+.param .pl { font-size:11px; color:#7A8699; }
+.param .pv { font-size:13px; font-weight:700; color:#22303C; margin-top:3px; }
+.param .pv.slider { color:#1B3A5B; }
+.pred-bar { display:flex; align-items:center; gap:12px; margin-top:14px; background:#F4F7FA; border:1px solid #E2E8F0;
+            border-radius:8px; padding:10px 16px; }
+.pred-bar .btn { background:#E8A33D; color:#16324F; border:none; border-radius:6px; padding:9px 22px;
+       font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.pred-bar .tip { font-size:12px; color:#7A8699; }
+
+.mine-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:14px; }
+.m-cell { border:1.5px solid #D9E0E8; border-radius:10px; padding:10px 8px; text-align:center; background:#fff; }
+.m-cell.ok { border-color:#7FBF9B; background:#F0F7F2; }
+.m-cell.bad { border-color:#E28A8A; background:#FDF0F0; }
+.m-cell.done { border-color:#E8A33D; background:#FFFBEF; box-shadow:0 0 0 2px rgba(232,163,61,.2); }
+.m-cell .mn { font-size:14px; font-weight:800; color:#3A4756; }
+.m-cell.ok .mn { color:#1E7A46; }
+.m-cell.bad .mn { color:#B3261E; }
+.m-cell .mt { font-size:10.5px; color:#7A8699; margin-top:3px; line-height:1.5; }
+.m-cell.ok .mt { color:#1E7A46; }
+.m-cell.bad .mt { color:#B3261E; font-weight:700; }
+.m-cell .mm { font-size:10px; color:#8A97A5; margin-top:4px; }
+.m-cell .mb { font-size:10.5px; font-weight:800; background:#1B3A5B; color:#fff; border-radius:4px;
+       padding:3px 6px; margin-top:6px; display:inline-block; }
+.m-cell.done .mb { background:#E8A33D; color:#16324F; }
+
+.mine-ev { margin-top:14px; border:1px solid #E28A8A; border-radius:8px; background:#FDF0F0; padding:12px 16px; }
+.mine-ev .ev-t { font-size:12.5px; font-weight:800; color:#B3261E; margin-bottom:6px; }
+.ev-row { font-size:12px; color:#5B6B79; line-height:1.9; padding-left:14px; position:relative; }
+.ev-row::before { content:'✗'; position:absolute; left:0; color:#B3261E; font-weight:800; }
+.ev-row b { color:#3A4756; }
+.ev-row .ref-link { color:#2E6DA4; background:#E8F1FA; border-radius:3px; padding:1px 8px; font-size:11px;
+       cursor:pointer; text-decoration:underline; font-weight:700; white-space:nowrap; }
+.case-detail { margin-top:10px; border:1px dashed #E28A8A; background:#FDF5F5; border-radius:8px; padding:12px 16px; }
+.case-detail .cd-h { font-size:12.5px; font-weight:800; color:#B3261E; margin-bottom:8px; }
+.case-detail .cd-h span { font-weight:400; color:#7A8699; font-size:11.5px; margin-left:6px; }
+.cd-tag { display:inline-block; font-size:11px; font-weight:700; background:#FDECEC; color:#B3261E;
+       border:1px solid #E28A8A; border-radius:4px; padding:1px 8px; margin:2px 6px 0 0; }
+.tl-red .tl-dot { background:#B3261E; }
+.tl-red .tl-row::before { background:#E2B3B3; }
+
+.save-bar { display:flex; align-items:center; gap:10px; margin-top:14px; background:#16324F; color:#fff;
+            border-radius:8px; padding:12px 18px; flex-wrap:wrap; }
+.save-bar .big { font-size:15px; font-weight:800; color:#FFD98A; }
+.save-bar .sub { font-size:12px; opacity:.9; }
+.save-bar .sp { margin-left:auto; font-size:12px; font-weight:700; color:#FFD98A; white-space:nowrap; }
+
+/* ============ ③ 研究计划 ============ */
+.ov { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+.ov-item { flex:1; min-width:150px; background:#F7F9FC; border:1px solid #E2E8F0; border-radius:8px;
+       padding:10px 14px; text-align:center; }
+.ov-item .v { font-size:20px; font-weight:800; color:#1B3A5B; }
+.ov-item .l { font-size:11px; color:#7A8699; margin-top:2px; }
+.ov-item.g .v { color:#1E7A46; } .ov-item.r .v { color:#B3261E; } .ov-item.y .v { color:#B07C1F; }
+.plan-list { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+.p-card { border:1.5px solid #D9E0E8; border-radius:10px; padding:14px 16px; background:#fff; }
+.p-card.run { border-color:#2E6DA4; }
+.p-card.hold { border-color:#E28A8A; background:#FDF8F8; }
+.p-card .p1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.p-card .p1 .nm { font-size:13.5px; font-weight:800; color:#1B3A5B; }
+.p-card .p1 .src { font-size:10px; font-weight:700; color:#B07C1F; background:#FFF0E0; border-radius:3px;
+       padding:1px 6px; }
+.p-card .p1 .st { margin-left:auto; font-size:10.5px; font-weight:700; border-radius:10px; padding:2px 10px; }
+.st-run { background:#E8F1FA; color:#2E6DA4; } .st-wait { background:#F0F4F8; color:#5B6B79; }
+.st-hold { background:#FDECEC; color:#B3261E; } .st-done { background:#E6F4EC; color:#1E7A46; }
+.p-card .p2 { font-size:12px; color:#5B6B79; margin-top:8px; line-height:1.7; }
+.p-card .p3 { display:flex; align-items:center; gap:6px; margin-top:10px; }
+.p-card .p3 .who { font-size:11px; color:#7A8699; background:#F0F4F8; border-radius:12px; padding:2px 10px; }
+.p-card .p3 .rate { margin-left:auto; font-size:13px; font-weight:800; color:#1E7A46; }
+.p-card.hold .p3 .rate { color:#B3261E; }
+.prog { height:6px; background:#EDF1F5; border-radius:3px; margin-top:8px; overflow:hidden; }
+.prog i { display:block; height:100%; background:#2E6DA4; border-radius:3px; }
+.prog i.r { background:#E28A8A; }
+.p-card .p4 { font-size:11px; color:#8A97A5; margin-top:5px; }
+
+/* ============ 数据飞轮 ============ */
+.flywheel { margin-top:16px; background:linear-gradient(135deg,#16324F,#1B3A5B); border-radius:12px;
+            padding:20px 24px; color:#fff; display:flex; align-items:center; gap:20px; }
+.flywheel .fw-t { font-size:14px; font-weight:800; letter-spacing:.5px; white-space:nowrap; }
+.flywheel .fw-t small { display:block; font-size:11px; font-weight:400; color:#b8c4dc; margin-top:4px; }
+.fw-chain { flex:1; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.fw-node { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); border-radius:8px;
+       padding:8px 12px; font-size:12px; text-align:center; line-height:1.5; }
+.fw-node b { color:#FFD98A; display:block; font-size:13px; }
+.fw-node.hl { background:#E8A33D; border-color:#E8A33D; color:#16324F; }
+.fw-node.hl b { color:#16324F; }
+.fw-arrow { color:#E8A33D; font-weight:800; font-size:14px; }
+.fw-loop { font-size:11.5px; color:#FFD98A; border:1px dashed #E8A33D; border-radius:20px;
+       padding:4px 12px; white-space:nowrap; }
+
+/* ============ 设计说明 ============ */
+.design-note { background:#FFF6E5; border:1px solid #E5C363; border-radius:8px; padding:10px 16px;
+               font-size:12px; color:#7A5B12; line-height:1.9; margin-top:16px; }
+.design-note b { color:#B07C1F; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ 顶部标题栏 ============ -->
+  <div class="topbar">
+    <div class="logo">研</div>
+    <div class="titles">
+      <div class="main">研发知识中枢 R&amp;D Knowledge Hub</div>
+      <div class="sub">把企业多年研发积累沉淀为可检索、可排序、可回填的知识资产 —— 经验不随人走</div>
+    </div>
+    <div class="ver">知识飞轮 · 越用越准 · <b>2.0 排雷版</b></div>
+  </div>
+
+  <!-- ============ 主标签 ============ -->
+  <div class="tabs">
+    <div class="tab on">研究计划管理</div>
+    <div class="tab off">BI 看板</div>
+    <div class="tab off">Agent 问答</div>
+  </div>
+
+  <!-- ============ 三步流程条（状态随操作推进） ============ -->
+  <div class="card" style="padding:14px 20px;">
+    <div class="steps" style="border:none;padding:0;background:transparent;">
+      <div class="step done">
+        <div class="no">✓</div>
+        <div><div class="tt">① 配方推荐</div><div class="ds">找到做过类似配方的历史记录</div></div>
+      </div>
+      <div class="step-arrow">›</div>
+      <div class="step now">
+        <div class="no">2</div>
+        <div><div class="tt">② 性能预测 · 排雷</div><div class="ds">先标出大概率不行的，少做实验</div></div>
+      </div>
+      <div class="step-arrow">›</div>
+      <div class="step">
+        <div class="no">3</div>
+        <div><div class="tt">③ 研究计划</div><div class="ds">排期 → 执行 → 结果回填</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ① 配方推荐 ============ -->
+  <div class="sec-h"><div class="bar"></div><div class="t">① 配方推荐</div>
+    <div class="s">第 1 步：输入客户需求，找出「历史上做过的」配方</div></div>
+
+  <div class="card">
+    <div class="req-bar">
+      <div class="lb">客户需求</div>
+      <div class="sel">RQ-2024-006 · 东莞嘉禾 · 汽车内饰革 · 剥离≥31N/3cm；耐水解≥6周；耐磨≥32471次</div>
+      <div class="btn">查询最接近的 Top5</div>
+    </div>
+
+    <div class="reco-list">
+      <!-- 卡片1：已选中（用户点击了「代入预测」） -->
+      <div class="reco picked">
+        <div class="r1">
+          <span class="id">配方 F-2025-0317</span>
+          <span class="pick">已选中</span>
+          <span class="tags"><span class="tag tag-ok">历史达标 ✓</span><span class="tag tag-person">汽车内饰革</span><span class="tag tag-person">湿法</span></span>
+        </div>
+        <div class="r2">剥离 <span class="m">33.2 ✓</span> · 耐水解 <span class="m">8 周 ✓</span> · 耐磨 <span class="m">3.4 万次 ✓</span> —— 全部满足本次需求</div>
+        <div class="r3">
+          <span class="person">👤 <b>张工</b>（已离职）· 2025-03 研发</span>
+          <span class="acts">
+            <span class="act">查看实验过程</span>
+            <span class="act pri">✓ 已代入预测</span>
+          </span>
+        </div>
+        <!-- 实验记录展开态 -->
+        <div class="flow flow-done" style="margin-top:12px;">📋 张工 2025-03 实验记录已沉淀入库 · 03-02 配方设计 → 03-05 小试打样 → 03-08 测试达标 → 03-12 结论入库（备注：抗水解剂 1.5% 是关键）</div>
+      </div>
+
+      <!-- 卡片2：未选中 -->
+      <div class="reco">
+        <div class="r1">
+          <span class="id">配方 F-2024-1188</span>
+          <span class="tags"><span class="tag tag-ok">历史达标 ✓</span><span class="tag tag-person">汽车内饰革</span><span class="tag tag-person">无溶剂</span></span>
+        </div>
+        <div class="r2">剥离 <span class="m">31.8 ✓</span> · 耐水解 <span class="m">6 周 ✓</span> · 耐磨 <span class="m">3.3 万次 ✓</span> —— 满足需求</div>
+        <div class="r3">
+          <span class="person">👤 <b>李工</b>（在职）· 2024-11 研发</span>
+          <span class="acts">
+            <span class="act">查看实验过程</span>
+            <span class="act pri">代入预测</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 卡片3：失败案例 -->
+      <div class="reco" style="border-color:#E28A8A;background:#FDF8F8;">
+        <div class="r1">
+          <span class="id">配方 F-2023-0765</span>
+          <span class="tags"><span class="tag tag-fail">历史未达标 ✗</span><span class="tag tag-person">汽车内饰革</span><span class="tag tag-person">干法</span></span>
+        </div>
+        <div class="r2">耐水解仅 <span style="color:#B3261E;font-weight:700;">3 周</span> &lt; 需求 6 周 —— 系统已标记「大概率不行」，避免您重复踩坑</div>
+        <div class="r3">
+          <span class="person">👤 <b>陈工</b>（已离职）· 2023-07 研发</span>
+          <span class="acts">
+            <span class="act">查看失败原因</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 流转条 ①→② ============ -->
+  <div class="flow">
+    <b>↳ 第 2 步：</b>已把 <b>F-2025-0317</b> 的配方参数代入性能预测，您可以微调后开始排雷
+    <span class="ok">✓ 自动带入</span>
+  </div>
+
+  <!-- ============ ② 性能预测（排雷） ============ -->
+  <div class="sec-h" style="margin-top:24px;"><div class="bar"></div><div class="t">② 性能预测 · 排雷筛选</div>
+    <div class="s">第 3 步：点击「开始预测」，系统先标出「大概率不行」的</div></div>
+
+  <div class="card">
+    <div class="src-tag">参数来源：<b>F-2025-0317（张工 2025-03）</b> · 可修改后预测</div>
+    <div class="params">
+      <div class="param"><div class="pl">多元醇</div><div class="pv">PTMEG-2000</div></div>
+      <div class="param"><div class="pl">异氰酸酯</div><div class="pv">MDI</div></div>
+      <div class="param"><div class="pl">扩链剂</div><div class="pv">BDO · 4phr</div></div>
+      <div class="param"><div class="pl">NCO/OH 摩尔比 R</div><div class="pv slider">1.65 ◀━━━●──▶</div></div>
+    </div>
+
+    <div class="pred-bar">
+      <div class="btn">▶ 开始预测</div>
+      <div class="tip">基于 636 条历史实验数据 + ML 模型，约 3 秒出结果</div>
+    </div>
+
+    <!-- 排雷结果（预测完成后出现） -->
+    <div class="mine-grid" style="margin-top:14px;">
+      <div class="m-cell ok done"><div class="mn">候选1</div><div class="mt">建议做 · 已立项</div><div class="mm">耐水解预测 7.5 周</div><div class="mb">✓ 立项成功</div></div>
+      <div class="m-cell ok done"><div class="mn">候选2</div><div class="mt">建议做 · 已立项</div><div class="mm">耐水解预测 7.2 周</div><div class="mb">✓ 立项成功</div></div>
+      <div class="m-cell ok"><div class="mn">候选3</div><div class="mt">建议做</div><div class="mm">聚酯多元醇 · 6.8 周</div><div class="mb">按此配方立项</div></div>
+      <div class="m-cell ok"><div class="mn">候选4</div><div class="mt">建议做</div><div class="mm">无溶剂体系 · 6.6 周</div><div class="mb">按此配方立项</div></div>
+      <div class="m-cell ok"><div class="mn">候选5</div><div class="mt">建议做</div><div class="mm">PTMEG · 6.4 周</div><div class="mb">按此配方立项</div></div>
+      <div class="m-cell ok"><div class="mn">候选6</div><div class="mt">建议做</div><div class="mm">湿法 · 6.2 周</div><div class="mb">按此配方立项</div></div>
+      <div class="m-cell bad"><div class="mn">候选7 ✗</div><div class="mt">大概率不行</div><div class="mm">耐水解仅 3 周</div></div>
+      <div class="m-cell ok"><div class="mn">候选8</div><div class="mt">建议做</div><div class="mm">干法 · 6.0 周</div><div class="mb">按此配方立项</div></div>
+      <div class="m-cell bad"><div class="mn">候选9 ✗</div><div class="mt">大概率不行</div><div class="mm">主成分同失败案例</div></div>
+      <div class="m-cell ok"><div class="mn">候选10</div><div class="mt">建议做</div><div class="mm">PTMEG · 5.8 周</div><div class="mb">按此配方立项</div></div>
+    </div>
+
+    <!-- 排雷依据 -->
+    <div class="mine-ev">
+      <div class="ev-t">为什么标红它们？—— 每个「不行」都有据可查，失败案例可点开看详情</div>
+      <div class="ev-row"><b>候选7</b>：耐水解预测仅 <b>3 周</b>，远低于需求 6 周 —— 同体系历史 <b>12 次失败</b><span class="ref-link">📄 PRJ-2021-354 查看详情 ▾</span></div>
+      <div class="ev-row"><b>候选9</b>：主成分与失败案例 <span class="ref-link">📄 PRJ-2021-354 查看详情 ▾</span> 一致 —— 6 类归因：<b>料（原料批次）环节风险</b></div>
+      <!-- 失败案例详情（点击 PRJ-2021-354 展开/收起） -->
+      <div class="case-detail">
+        <div class="cd-h">📄 失败案例 PRJ-2021-354 · 耐水解不达标<span>2021-11 入库 · 已被排雷逻辑引用</span></div>
+        <div class="tl tl-red">
+          <div class="tl-row">
+            <div class="tl-dot"></div><div class="tl-date">11-02</div>
+            <div class="tl-body"><b>配方设计</b>：PTMEG-2000 100 份 + TDI R=1.70 + BDO 5phr（当时未加抗水解剂）</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-dot"></div><div class="tl-date">11-05</div>
+            <div class="tl-body"><b>小试打样</b>：预聚温度 85℃（高于工艺上限 75℃）· 熟化 24h 即裁片</div>
+          </div>
+          <div class="tl-row fail">
+            <div class="tl-dot"></div><div class="tl-date">11-10</div>
+            <div class="tl-body"><b>性能测试 ✗</b>：耐水解仅 <b>3 周</b>（需求 6 周）· 剥离 28.6N/3cm 也未达标</div>
+          </div>
+          <div class="tl-row fail">
+            <div class="tl-dot"></div><div class="tl-date">11-15</div>
+            <div class="tl-body"><b>归因入库</b>：<span class="cd-tag">料 · 原料批次受潮</span><span class="cd-tag">法 · 预聚温度超限</span><span class="cd-tag">测 · 湿度环境超标</span><br>结论：未达标，标记「大概率不行」→ 同主成分配方自动避让</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 节省条 -->
+    <div class="save-bar">
+      <span class="big">少做 2 轮实验 = 省 20% 实验时间</span>
+      <span class="sub">约 10 万元 + 2 周 —— 快一步交样，就快一步进验证序列</span>
+      <span class="sp">→ 人工审核后立项 ›</span>
+    </div>
+  </div>
+
+  <!-- ============ 流转条 ②→③ ============ -->
+  <div class="flow flow-done">
+    <b>↳ 第 4 步：</b>人工审核通过，<b>2 条候选已立项</b>，自动进入研究计划队列
+    <span class="ok">✓ 已入队</span>
+  </div>
+
+  <!-- ============ ③ 研究计划 ============ -->
+  <div class="sec-h" style="margin-top:24px;"><div class="bar"></div><div class="t">③ 研究计划 · 执行与回填</div>
+    <div class="s">第 5 步：实验执行，成功 / 失败都自动记录，失败记原因</div></div>
+
+  <div class="card">
+    <div class="ov">
+      <div class="ov-item"><div class="v">8</div><div class="l">进入实验队列</div></div>
+      <div class="ov-item g"><div class="v">3</div><div class="l">实验中</div></div>
+      <div class="ov-item"><div class="v">3</div><div class="l">待开始</div></div>
+      <div class="ov-item r"><div class="v">2</div><div class="l">被排雷</div></div>
+      <div class="ov-item y"><div class="v">4 周</div><div class="l">预计全部出结果</div></div>
+    </div>
+
+    <div class="plan-list">
+      <div class="p-card run">
+        <div class="p1"><span class="nm">方案 1 · 耐水解 8 周</span><span class="src">来自步骤②</span><span class="st st-run">实验中</span></div>
+        <div class="p2">PTMEG-2000 + MDI R=1.65 + 抗水解剂 1.5% —— 复现 F-2025-0317</div>
+        <div class="prog"><i style="width:60%;"></i></div>
+        <div class="p3"><span class="who">周工 · 本周</span><span class="rate">成功率 65%</span></div>
+        <div class="p4">↻ 完成后结果自动回填数据库</div>
+      </div>
+      <div class="p-card run">
+        <div class="p1"><span class="nm">方案 2 · 剥离 33N</span><span class="src">来自步骤②</span><span class="st st-run">实验中</span></div>
+        <div class="p2">无溶剂体系 · 高固含 —— 参考 F-2024-1188 微调</div>
+        <div class="prog"><i style="width:35%;"></i></div>
+        <div class="p3"><span class="who">王工 · 本周</span><span class="rate">成功率 58%</span></div>
+        <div class="p4">↻ 完成后结果自动回填数据库</div>
+      </div>
+      <div class="p-card">
+        <div class="p1"><span class="nm">方案 3 · 低 VOC</span><span class="st st-wait">待开始</span></div>
+        <div class="p2">水性体系 · 生物基多元醇 —— 新能源方向储备</div>
+        <div class="prog"><i style="width:0;"></i></div>
+        <div class="p3"><span class="who">待指派</span><span class="rate">成功率 52%</span></div>
+      </div>
+      <div class="p-card hold">
+        <div class="p1"><span class="nm">方案 5 · 耐黄变</span><span class="st st-hold">被排雷</span></div>
+        <div class="p2">需求要耐黄变却用了 MDI —— 改用脂肪族 IPDI 可复活</div>
+        <div class="prog"><i class="r" style="width:100%;"></i></div>
+        <div class="p3"><span class="who">——</span><span class="rate">风险：冲突</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p1"><span class="nm">方案 6 · 手感软弹</span><span class="st st-wait">待开始</span></div>
+        <div class="p2">PTMEG-2000 + 低 R 值 —— 沙发革方向</div>
+        <div class="prog"><i style="width:0;"></i></div>
+        <div class="p3"><span class="who">待指派</span><span class="rate">成功率 45%</span></div>
+      </div>
+      <div class="p-card">
+        <div class="p1"><span class="nm">方案 7 · 上轮失败回填</span><span class="st st-done">已失败 · 已归因</span></div>
+        <div class="p2">失败原因已记录：<b>料</b>（异氰酸酯批次受潮）→ 自动入库，下次推荐自动避让</div>
+        <div class="prog"><i class="r" style="width:100%;"></i></div>
+        <div class="p3"><span class="who">刘工 · 上轮</span><span class="rate">已沉淀</span></div>
+      </div>
+    </div>
+
+    <div class="foot-note" style="margin-top:16px;display:flex;align-items:center;gap:10px;font-size:12px;color:#5B6B79;background:#F7F9FC;border:1px dashed #B9C4D0;border-radius:8px;padding:10px 16px;">
+      📊 本周研发周报已自动生成（3 条实验已回填）—— <b style="color:#1E7A46;">每一轮实验都在让系统更聪明，越用越准</b> · <span style="color:#2E6DA4;">点击查看 ›</span>
+    </div>
+  </div>
+
+  <!-- ============ 数据飞轮（闭环） ============ -->
+  <div class="flywheel">
+    <div class="fw-t">数据飞轮<small>第 6 步：越用越准的闭环</small></div>
+    <div class="fw-chain">
+      <div class="fw-node hl"><b>实验回填</b>成功/失败自动入库</div>
+      <div class="fw-arrow">→</div>
+      <div class="fw-node"><b>模型重训</b>每周自动更新</div>
+      <div class="fw-arrow">→</div>
+      <div class="fw-node"><b>推荐 / 排雷更准</b>少做没必要的实验</div>
+      <div class="fw-arrow">→</div>
+      <div class="fw-node"><b>研发更快</b>快一步抢市场</div>
+      <div class="fw-arrow">→</div>
+      <div class="fw-node hl"><b>更多实验回填</b>数据越滚越厚</div>
+    </div>
+    <div class="fw-loop">↻ 闭环 · 数据是您的，护城河也是您的</div>
+  </div>
+
+  <!-- ============ 设计说明（给 coding agent） ============ -->
+  <div class="design-note">
+    <b>给 coding agent 的实现说明（线性交互，务必保持连贯）：</b><br>
+    ① <b>状态流</b>：①选中配方（高亮+「已选中」标记）→ 点击「代入预测」→ ②参数区自动填入并显示来源「F-2025-0317」→ 点击「开始预测」→ 出现排雷宫格 → 点击绿色卡「按此配方立项」→ 卡片变「✓ 立项成功」→ ③队列出现带「来自步骤②」标记的新方案。用 session_state 串起每一步（现有 reco_top/pd_*/plan_created 等已具备）。<br>
+    ② <b>流转条</b>：步骤之间显示蓝色流转条（已自动带入 / 已入队），让观众看到"数据在流动"；流转条状态随操作实时变化。<br>
+    ③ <b>排雷判断</b>：耐水解预测 &lt; 需求值 → 标红；主成分与历史失败案例一致 → 标红并附 6 类归因；绿色卡片均可「按此配方立项」。<br>
+    ④ <b>研究计划</b>：保留现有排序/冲突/回填逻辑，仅展示层改卡片；「已失败·已归因」卡片体现失败也沉淀（料环节举例）。<br>
+    ⑤ <b>数据飞轮</b>：固定在页面底部，随每次回填数字+1，演示结尾指着它讲"越用越准"。<br>
+    ⑥ 所有术语大白话：PL-0013→方案编号、pending→待开始、R²→预测模型（细节进折叠「工程师模式」）。
+  </div>
+
+</div>
+</body>
+</html>

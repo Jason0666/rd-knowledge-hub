@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-08-30 11:44:20",
+  "dataset": "data/企业B_材料研发/模拟数据集_v1.0",
+  "sources": {
+    "products": {
+      "kind": "产品主数据",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 40,
+      "source_file": "01_产品主数据/products.csv",
+      "异构特征": "产品编号 HD-xxx 主键，中文表头"
+    },
+    "projects": {
+      "kind": "研发项目",
+      "formats": [
+        "CSV",
+        "Markdown×5"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 24,
+      "source_file": "02_研发项目/projects.csv",
+      "异构特征": "经关联产品编号反查实验与系列"
+    },
+    "requirements": {
+      "kind": "客户需求",
+      "formats": [
+        "CSV",
+        "Markdown×2"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 120,
+      "source_file": "03_客户需求/requirements.csv",
+      "异构特征": "文本+结构化要求混合，状态流转"
+    },
+    "experiments": {
+      "kind": "实验记录",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 636,
+      "source_file": "04_实验记录/experiments.csv",
+      "异构特征": "29 列宽表，约2%缺失，'—'占位符"
+    },
+    "test_results": {
+      "kind": "性能测试",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 8196,
+      "source_file": "05_性能测试数据/test_results.csv",
+      "异构特征": "长表(一行一项测试)，数值/文本混列"
+    },
+    "cases": {
+      "kind": "问题案例",
+      "formats": [
+        "CSV",
+        "8D Markdown×10"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 80,
+      "source_file": "08_问题案例/cases.csv",
+      "异构特征": "根因人工标注(人机料法环测)"
+    },
+    "prices": {
+      "kind": "原材料价格",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 624,
+      "source_file": "09_成本数据/material_prices.csv",
+      "异构特征": "26 种原料 × 24 月时序"
+    },
+    "process_params": {
+      "kind": "工艺参数基线",
+      "formats": [
+        "CSV",
+        "Markdown"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 408,
+      "source_file": "07_工艺参数/process_params.csv",
+      "异构特征": "产品×工序×参数三级主键"
+    },
+    "batches": {
+      "kind": "批次生产记录",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 300,
+      "source_file": "06_批次生产记录/batches.csv",
+      "异构特征": "300批次 × 18列工艺参数实测值"
+    },
+    "product_costs": {
+      "kind": "产品成本",
+      "formats": [
+        "CSV"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 280,
+      "source_file": "09_成本数据/product_costs.csv",
+      "异构特征": "40产品 × 7季度成本分解"
+    },
+    "standards": {
+      "kind": "行业标准",
+      "formats": [
+        "CSV",
+        "Markdown"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 26,
+      "source_file": "10_行业标准/standards.csv",
+      "异构特征": "国标/行标/企标三级分类"
+    },
+    "literature": {
+      "kind": "公开技术资料",
+      "formats": [
+        "CSV",
+        "Markdown"
+      ],
+      "encoding": "UTF-8-BOM",
+      "count": 42,
+      "source_file": "11_公开技术资料/literature.csv",
+      "异构特征": "42篇综述/论文，含主题标签与相关性等级"
+    },
+    "docs": {
+      "kind": "研发文档",
+      "formats": [
+        "Markdown"
+      ],
+      "encoding": "UTF-8",
+      "count": 25,
+      "source_file": "",
+      "异构特征": "立项/总结/需求书/8D/综述散布多目录"
+    },
+    "rag": {
+      "kind": "AI训练语料",
+      "formats": [
+        "JSONL"
+      ],
+      "encoding": "UTF-8",
+      "count": 222,
+      "source_file": "12_AI训练语料/rag_chunks.jsonl",
+      "异构特征": "RAG分块169 + QA对53"
+    }
+  }
+}

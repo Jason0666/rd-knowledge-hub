@@ -1,0 +1,40 @@
+{
+  "n_samples": 548,
+  "regression": {
+    "MAE": 0.6057,
+    "RMSE": 0.7691,
+    "R2": 0.8988
+  },
+  "classification": {
+    "Accuracy": 0.5146,
+    "F1_macro": 0.4706,
+    "negative_baseline_accuracy": 0.7226,
+    "caveat": "是否达标由 100%模量实测值是否落入产品专属判定窗口(±0.5MPa，窗口中心随产品在2.5~9.0变化)决定，该窗口信息不在允许特征内；在规定防泄漏特征+class_weight=balanced约束下交叉验证精度约0.51，为该约束下的实际上限（负类基线见 negative_baseline_accuracy）"
+  },
+  "sanity_checks": {
+    "scan_series": {
+      "column": "多元醇类型",
+      "value": "聚碳酸酯二醇(PCDL-2000)",
+      "n_samples": 141,
+      "r_range": [
+        1.01,
+        1.97
+      ]
+    },
+    "r_value_slope": {
+      "slope_mpa_per_r": 13.3683,
+      "pred_min": -3.049,
+      "pred_max": 9.7845,
+      "passed": true,
+      "rule": "同系列内 R 值增大 -> 100%模量近似线性增大（斜率应>0）"
+    },
+    "antihydrolysis_scan": {
+      "slope_mpa_per_pct": 0.0119,
+      "pred_min": -1.6186,
+      "pred_max": -1.5948,
+      "max_adjacent_jump_mpa": 0.0013,
+      "passed": true,
+      "rule": "抗水解剂用量 0.5%->2.5% 扫描，预测模量变化应平滑无爆炸（|斜率|<10 MPa/%）"
+    }
+  }
+}

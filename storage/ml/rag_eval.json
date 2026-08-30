@@ -1,0 +1,2137 @@
+{
+  "summary": {
+    "num_queries": 53,
+    "top_k": 3,
+    "hit@1": 0.5283,
+    "hit@3": 0.7547,
+    "MRR": 0.6226,
+    "index_stats": {
+      "total": 217,
+      "jsonl_chunks": 169,
+      "md_chunks": 48
+    },
+    "hit_criterion": "命中判定（任一满足即算该条命中）：A) chunk 的 title+text 与 output 存在长度>=6 的公共子串（6-gram 集合等价判定 LCS>=6）；B) 证据词重合>=2：①chunk.tags 中出现在 output 的标签（单字标签不计）②output 的代码型关键词（含字母、长度>=4 的拉丁串，如 HD-W108/material_prices.csv）出现在 chunk 的 title+text 中 ③output 的判别性中文 2-gram（索引内文档频数 df<=10）出现在 chunk 的 title+text 中。"
+  },
+  "details": [
+    {
+      "idx": 1,
+      "instruction": "湿法聚氨酯树脂粘度偏高的常见原因有哪些？",
+      "category": "工艺排障",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0125",
+          "title": "合成革用聚氨酯树脂粘度异常的原因分析",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 28.8656,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0110",
+          "title": "NCO/OH摩尔比对湿法聚氨酯树脂成膜性能的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 24.2913,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0008",
+          "title": "湿法聚氨酯树脂生产通则(模拟)",
+          "doc_type": "文档",
+          "source": "07_工艺参数/湿法树脂生产通则.md",
+          "score": 21.5051,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "instruction": "如何提高合成革用聚氨酯树脂的耐水解性能？",
+      "category": "配方设计",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0125",
+          "title": "合成革用聚氨酯树脂粘度异常的原因分析",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 31.7993,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0111",
+          "title": "生物基多元醇在合成革用聚氨酯中的应用探索",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 29.5621,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0144",
+          "title": "超纤革对聚氨酯树脂的性能要求",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 28.8352,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "instruction": "浅色/白色革为什么必须用脂族异氰酸酯体系？",
+      "category": "配方设计",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0124",
+          "title": "脂族异氰酸酯聚氨酯耐黄变性能研究",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 33.9906,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0037",
+          "title": "CA-2025-037 白色运动鞋革存放3个月后黄变",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 26.3123,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0042",
+          "title": "CA-2025-042 白色运动鞋革存放3个月后黄变",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 26.3123,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "instruction": "NCO/OH摩尔比(R值)对树脂性能有什么影响？",
+      "category": "配方设计",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0110",
+          "title": "NCO/OH摩尔比对湿法聚氨酯树脂成膜性能的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 30.6817,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0035",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜快速开始",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 13.1465,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0041",
+          "title": "字段设计与使用逻辑｜requirements.csv 客户需求",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 10.845,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "instruction": "水性聚氨酯乳化失败(絮凝、粒径粗)怎么排查？",
+      "category": "工艺排障",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0113",
+          "title": "一种高固含量水性聚氨酯乳液的制备方法",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 27.4116,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0006",
+          "title": "CA-2024-006 水性树脂乳化后粒径粗、有絮状物",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.1416,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0017",
+          "title": "CA-2026-017 水性树脂乳化后粒径粗、有絮状物",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.1416,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "instruction": "客户反馈成品革DMF残留超标，怎么分析？",
+      "category": "质量分析",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0021",
+          "title": "CA-2025-021 成品革DMF残留检测1200ppm超标",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 27.8275,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0071",
+          "title": "CA-2024-071 成品革DMF残留检测1200ppm超标",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 27.8275,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0115",
+          "title": "一种低DMF残留的湿法合成革制备工艺",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 19.0102,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "instruction": "无溶剂双组分贴合树脂可操作时间太短怎么办？",
+      "category": "应用支持",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0114",
+          "title": "一种无溶剂双组分聚氨酯贴合树脂及其应用",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 52.986,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0008",
+          "title": "CA-2025-008 无溶剂贴合树脂可操作时间过短",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 39.6412,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0011",
+          "title": "CA-2025-011 无溶剂贴合树脂可操作时间过短",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 39.6412,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 8,
+      "instruction": "TPU挤出时粒子带泡、熔体破裂的原因是什么？",
+      "category": "工艺排障",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0040",
+          "title": "CA-2026-040 TPU挤出熔体破裂、粒子带泡",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 50.1935,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0035",
+          "title": "CA-2025-035 TPU挤出熔体破裂、粒子带泡",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 49.3241,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0058",
+          "title": "CA-2026-058 TPU挤出熔体破裂、粒子带泡",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 49.3241,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        }
+      ]
+    },
+    {
+      "idx": 9,
+      "instruction": "批次间模量波动大，如何从原料端控制？",
+      "category": "质量分析",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0050",
+          "title": "CA-2024-050 批次间100%模量波动达±15%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.2933,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0002",
+          "title": "CA-2024-002 批次间100%模量波动达±15%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 20.8427,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0032",
+          "title": "CA-2024-032 批次间100%模量波动达±15%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 20.8427,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 10,
+      "instruction": "研发一款汽车内饰革用树脂，关键设计点有哪些？",
+      "category": "配方设计",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0118",
+          "title": "汽车内饰革用聚氨酯树脂技术趋势",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 30.0873,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0168",
+          "title": "客户需求说明书(样例)：汽车内饰革水性化",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 23.51,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0153",
+          "title": "背景",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 18.008,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 11,
+      "instruction": "合成革行业主流的VOCs减排路线有哪些？",
+      "category": "行业知识",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0117",
+          "title": "合成革行业VOCs治理与水性化替代路线",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 46.0891,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0121",
+          "title": "ZDHC MRSL V3.1对合成革行业的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 20.7436,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0082",
+          "title": "聚氨酯合成革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 13.2873,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 12,
+      "instruction": "生物基多元醇替代有哪些注意事项？",
+      "category": "配方设计",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0047",
+          "title": "CA-2025-047 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 34.3705,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0009",
+          "title": "CA-2025-009 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 34.2496,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0013",
+          "title": "CA-2024-013 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 33.7744,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 13,
+      "instruction": "凝固浴参数对湿法贝斯质量的影响？",
+      "category": "工艺基础",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0110",
+          "title": "NCO/OH摩尔比对湿法聚氨酯树脂成膜性能的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 23.5187,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0122",
+          "title": "湿法凝固过程中DMF扩散行为与泡孔结构的关系",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 17.8794,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0138",
+          "title": "羟值波动对聚氨酯预聚体NCO含量的影响及投料折算方法",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 17.2979,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 14,
+      "instruction": "如何评价一批实验数据是否可用于训练配方-性能模型？",
+      "category": "AI应用",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0134",
+          "title": "AI在化工配方设计中的应用展望",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 36.9042,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0041",
+          "title": "字段设计与使用逻辑｜requirements.csv 客户需求",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 18.3637,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0042",
+          "title": "字段设计与使用逻辑｜experiments.csv 实验记录(核心表)",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 16.4199,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        }
+      ]
+    },
+    {
+      "idx": 15,
+      "instruction": "用机器学习预测树脂性能，特征工程怎么做？",
+      "category": "AI应用",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0001",
+          "title": "立项报告：AI辅助配方设计平台建设(RD-2026-004)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_AI辅助配方设计平台.md",
+          "score": 11.1072,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0156",
+          "title": "建设内容",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_AI辅助配方设计平台.md",
+          "score": 10.7267,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0036",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜快速开始",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 9.8459,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 16,
+      "instruction": "做服装革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0015",
+          "title": "CA-2026-015 服装革手感偏硬、悬垂性差",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 9.5206,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0033",
+          "title": "CA-2025-033 服装革手感偏硬、悬垂性差",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 9.5206,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0054",
+          "title": "CA-2026-054 服装革手感偏硬、悬垂性差",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 9.5206,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 17,
+      "instruction": "做鞋面革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0007",
+          "title": "客户需求说明书(样例)：运动鞋面革高剥离树脂",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_运动鞋革客户.md",
+          "score": 17.2408,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0002",
+          "title": "立项报告：水性高固含(≥40%)鞋革树脂开发(RD-2025-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_水性高固含鞋革树脂.md",
+          "score": 11.2439,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 18,
+      "instruction": "做箱包革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0022",
+          "title": "CA-2026-022 箱包革贴合后48h开胶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 14.0881,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0055",
+          "title": "CA-2025-055 箱包革贴合后48h开胶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 14.0881,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0018",
+          "title": "案例详情(8D)：箱包革贴合后48h开胶",
+          "doc_type": "文档",
+          "source": "08_问题案例/details/案例详情_10_箱包革贴合后48h开胶.md",
+          "score": 12.7446,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        }
+      ]
+    },
+    {
+      "idx": 19,
+      "instruction": "做沙发革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0043",
+          "title": "CA-2024-043 沙发革低温(-10℃)弯折开裂",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 17.5405,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0027",
+          "title": "CA-2025-027 沙发革低温(-10℃)弯折开裂",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 17.0489,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0062",
+          "title": "CA-2024-062 沙发革低温(-10℃)弯折开裂",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 17.0489,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 20,
+      "instruction": "做汽车内饰革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0168",
+          "title": "客户需求说明书(样例)：汽车内饰革水性化",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 26.1118,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0118",
+          "title": "汽车内饰革用聚氨酯树脂技术趋势",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 23.1344,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0153",
+          "title": "背景",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 16.8,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 21,
+      "instruction": "做电子包装革的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0143",
+          "title": "一种抗静电电子包装革用聚氨酯树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 24.8425,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0034",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 11.4547,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 22,
+      "instruction": "做鞋底的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0164",
+          "title": "软段选型(主导因素)",
+          "doc_type": "文档",
+          "source": "11_公开技术资料/综述_耐水解技术路线.md",
+          "score": 6.7414,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0016",
+          "title": "CA-2025-016 客户反馈剥离强度低于协议值",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 5.8791,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 23,
+      "instruction": "做薄膜的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0067",
+          "title": "CA-2025-067 TPU薄膜户外使用半年发黄",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 13.488,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0164",
+          "title": "软段选型(主导因素)",
+          "doc_type": "文档",
+          "source": "11_公开技术资料/综述_耐水解技术路线.md",
+          "score": 6.7414,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 24,
+      "instruction": "做密封件的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0164",
+          "title": "软段选型(主导因素)",
+          "doc_type": "文档",
+          "source": "11_公开技术资料/综述_耐水解技术路线.md",
+          "score": 6.7414,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0016",
+          "title": "CA-2025-016 客户反馈剥离强度低于协议值",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 5.8791,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 25,
+      "instruction": "做管材的客户要选型，有哪些牌号可以推荐？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 7.714,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0164",
+          "title": "软段选型(主导因素)",
+          "doc_type": "文档",
+          "source": "11_公开技术资料/综述_耐水解技术路线.md",
+          "score": 6.7414,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0016",
+          "title": "CA-2025-016 客户反馈剥离强度低于协议值",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 5.8791,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 26,
+      "instruction": "本数据集问题案例的根因主要集中在哪些类别？",
+      "category": "质量分析",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0031",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 14.5442,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0030",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 13.0625,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0048",
+          "title": "模拟数据声明",
+          "doc_type": "文档",
+          "source": "模拟数据声明.md",
+          "score": 12.9396,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 27,
+      "instruction": "纯MDI近两年的价格走势如何？",
+      "category": "成本分析",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0030",
+          "title": "CA-2025-030 纯MDI桶装料出现结晶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 12.0421,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0048",
+          "title": "CA-2026-048 纯MDI桶装料出现结晶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 11.9927,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0023",
+          "title": "CA-2025-023 纯MDI桶装料出现结晶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 11.7992,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 28,
+      "instruction": "DMF近两年的价格走势如何？",
+      "category": "成本分析",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0037",
+          "title": "字段设计与使用逻辑",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 8.5536,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0115",
+          "title": "一种低DMF残留的湿法合成革制备工艺",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 6.4592,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0021",
+          "title": "CA-2025-021 成品革DMF残留检测1200ppm超标",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 6.2167,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 29,
+      "instruction": "1,4-丁二醇(BDO)近两年的价格走势如何？",
+      "category": "成本分析",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0037",
+          "title": "字段设计与使用逻辑",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 8.5536,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0139",
+          "title": "扩链剂种类对聚氨酯硬段结构的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 6.0184,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0047",
+          "title": "字段设计与使用逻辑｜4. 内置数据规律(建模校验基准)",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 5.8084,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 30,
+      "instruction": "如何用本数据集做成本预测练习？",
+      "category": "AI应用",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0045",
+          "title": "字段设计与使用逻辑｜material_prices.csv / product_costs.csv 成本数据",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 16.6451,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0044",
+          "title": "字段设计与使用逻辑｜cases.csv 问题案例",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 16.552,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0048",
+          "title": "模拟数据声明",
+          "doc_type": "文档",
+          "source": "模拟数据声明.md",
+          "score": 14.7755,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        }
+      ]
+    },
+    {
+      "idx": 31,
+      "instruction": "RAG知识库检索问题案例时，推荐的切片粒度是什么？",
+      "category": "AI应用",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0151",
+          "title": "rag_chunks.jsonl",
+          "doc_type": "文档",
+          "source": "12_AI训练语料/语料说明.md",
+          "score": 25.2756,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0156",
+          "title": "建设内容",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_AI辅助配方设计平台.md",
+          "score": 19.1832,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0029",
+          "title": "AI训练语料说明",
+          "doc_type": "文档",
+          "source": "12_AI训练语料/语料说明.md",
+          "score": 18.4204,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 32,
+      "instruction": "湿法系列目前有哪些产品？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0082",
+          "title": "聚氨酯合成革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 14.1543,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 9.2317,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0019",
+          "title": "行业标准要点摘要(模拟引用)",
+          "doc_type": "文档",
+          "source": "10_行业标准/标准要点摘要.md",
+          "score": 9.1373,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 33,
+      "instruction": "干法系列目前有哪些产品？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0081",
+          "title": "聚氨酯干法人造革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 15.8019,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0019",
+          "title": "行业标准要点摘要(模拟引用)",
+          "doc_type": "文档",
+          "source": "10_行业标准/标准要点摘要.md",
+          "score": 10.7266,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0082",
+          "title": "聚氨酯合成革",
+          "doc_type": "行业标准",
+          "source": "10_行业标准/standards.csv",
+          "score": 10.0121,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 34,
+      "instruction": "水性系列目前有哪些产品？",
+      "category": "产品选型",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0035",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜快速开始",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 5.9047,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0034",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 5.3359,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词4)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0045",
+          "title": "字段设计与使用逻辑｜material_prices.csv / product_costs.csv 成本数据",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 4.8693,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 35,
+      "instruction": "无溶剂系列目前有哪些产品？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0034",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 8.0366,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词7)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0035",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜快速开始",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 7.6765,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0142",
+          "title": "一种快干型无溶剂聚氨酯贴合树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 7.1589,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签1+代码词0+判别词1)"
+        }
+      ]
+    },
+    {
+      "idx": 36,
+      "instruction": "TPU系列目前有哪些产品？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0067",
+          "title": "CA-2025-067 TPU薄膜户外使用半年发黄",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 7.9369,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0034",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 5.4872,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0147",
+          "title": "双螺杆挤出工艺对TPU分子量及性能的影响",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 4.7411,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签1+代码词0+判别词1)"
+        }
+      ]
+    },
+    {
+      "idx": 37,
+      "instruction": "耐水解性能最好的产品是哪些？",
+      "category": "产品选型",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0167",
+          "title": "性能要求",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_运动鞋革客户.md",
+          "score": 7.08,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0144",
+          "title": "超纤革对聚氨酯树脂的性能要求",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 6.1404,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0155",
+          "title": "技术路线",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 5.5081,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 38,
+      "instruction": "项目RD-2024-001(高耐水解汽车革用湿法树脂开发)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0003",
+          "title": "立项报告：高耐水解汽车革用湿法树脂开发(RD-2024-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 57.2312,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0112",
+          "title": "一种高耐水解汽车革用聚氨酯树脂及其制备方法",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 34.1407,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0127",
+          "title": "一种高剥离强度运动鞋革用湿法树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 27.103,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 39,
+      "instruction": "项目RD-2024-002(水性汽车革面层树脂中试放大)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0004",
+          "title": "阶段总结：水性汽车革面层树脂中试放大(RD-2024-002)",
+          "doc_type": "文档",
+          "source": "02_研发项目/阶段总结_水性汽车革中试.md",
+          "score": 69.8698,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0128",
+          "title": "一种肤感水性聚氨酯面层树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 18.7052,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0003",
+          "title": "立项报告：高耐水解汽车革用湿法树脂开发(RD-2024-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 18.3097,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词6)"
+        }
+      ]
+    },
+    {
+      "idx": 40,
+      "instruction": "项目RD-2024-003(低DMF湿法树脂工艺优化)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0127",
+          "title": "一种高剥离强度运动鞋革用湿法树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 13.3645,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0115",
+          "title": "一种低DMF残留的湿法合成革制备工艺",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 13.1678,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0034",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 12.6806,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 41,
+      "instruction": "项目RD-2024-004(无溶剂贴合树脂降本)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0008",
+          "title": "CA-2025-008 无溶剂贴合树脂可操作时间过短",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.6401,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0011",
+          "title": "CA-2025-011 无溶剂贴合树脂可操作时间过短",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.6401,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0003",
+          "title": "CA-2026-003 无溶剂贴合树脂可操作时间过短",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 21.2763,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 42,
+      "instruction": "项目RD-2024-005(高剥离运动鞋革湿法树脂开发)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0127",
+          "title": "一种高剥离强度运动鞋革用湿法树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 43.0186,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0166",
+          "title": "客户需求说明书(样例)：运动鞋面革高剥离树脂",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_运动鞋革客户.md",
+          "score": 35.0311,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0003",
+          "title": "立项报告：高耐水解汽车革用湿法树脂开发(RD-2024-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 22.1252,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        }
+      ]
+    },
+    {
+      "idx": 43,
+      "instruction": "项目RD-2024-006(生物基多元醇替代研究)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0047",
+          "title": "CA-2025-047 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 34.3705,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0009",
+          "title": "CA-2025-009 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 34.2496,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0013",
+          "title": "CA-2024-013 生物基多元醇替代50%后耐水解骤降",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 33.7744,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 44,
+      "instruction": "项目RD-2024-007(TPU高硬牌号60D开发)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0067",
+          "title": "CA-2025-067 TPU薄膜户外使用半年发黄",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 10.5207,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0040",
+          "title": "字段设计与使用逻辑｜products.csv 产品主数据",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 7.0357,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词7)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0039",
+          "title": "字段设计与使用逻辑｜2. 表间关联(键设计)",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 6.5518,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词7)"
+        }
+      ]
+    },
+    {
+      "idx": 45,
+      "instruction": "项目RD-2024-008(干法肤感面层树脂开发)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0128",
+          "title": "一种肤感水性聚氨酯面层树脂",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 22.6962,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0002",
+          "title": "立项报告：水性高固含(≥40%)鞋革树脂开发(RD-2025-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_水性高固含鞋革树脂.md",
+          "score": 14.2181,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0004",
+          "title": "阶段总结：水性汽车革面层树脂中试放大(RD-2024-002)",
+          "doc_type": "文档",
+          "source": "02_研发项目/阶段总结_水性汽车革中试.md",
+          "score": 12.7642,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词5)"
+        }
+      ]
+    },
+    {
+      "idx": 46,
+      "instruction": "项目RD-2024-009(汽车革耐水解6周攻关)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0012",
+          "title": "CA-2024-012 汽车革耐水解抽检4周保持率仅58%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 18.7556,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0025",
+          "title": "CA-2024-025 汽车革耐水解抽检4周保持率仅58%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 18.4804,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0039",
+          "title": "CA-2026-039 汽车革耐水解抽检4周保持率仅58%",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 18.4804,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 47,
+      "instruction": "项目RD-2024-010(溶剂回收率提升专项)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0140",
+          "title": "DMF回收利用的能耗与经济性分析",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 19.9605,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签1+代码词0+判别词1)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0109",
+          "title": "碳化二亚胺类抗水解剂对聚酯型聚氨酯的改性研究",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 8.5011,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0040",
+          "title": "字段设计与使用逻辑｜products.csv 产品主数据",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 8.0877,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词3)"
+        }
+      ]
+    },
+    {
+      "idx": 48,
+      "instruction": "项目RD-2025-001(水性高固含(≥40%)鞋革树脂开发)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "MD-0002",
+          "title": "立项报告：水性高固含(≥40%)鞋革树脂开发(RD-2025-001)",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_水性高固含鞋革树脂.md",
+          "score": 57.1058,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0005",
+          "title": "CA-2025-005 高固含水性树脂(45%)连续3批凝胶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 17.2249,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0072",
+          "title": "CA-2025-072 高固含水性树脂(45%)连续3批凝胶",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 17.2249,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 49,
+      "instruction": "项目RD-2025-002(耐黄变TPU产业化)的目标是什么？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 2,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0116",
+          "title": "耐黄变热塑性聚氨酯弹性体及其制备方法",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 13.5567,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0067",
+          "title": "CA-2025-067 TPU薄膜户外使用半年发黄",
+          "doc_type": "问题案例",
+          "source": "08_问题案例/cases.csv",
+          "score": 13.2049,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0169",
+          "title": "性能要求",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 10.4711,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 50,
+      "instruction": "运动鞋面革领域客户的需求价格大概什么水平？需求量多大？",
+      "category": "市场分析",
+      "hit@1": true,
+      "hit@3": true,
+      "first_hit_rank": 1,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0166",
+          "title": "客户需求说明书(样例)：运动鞋面革高剥离树脂",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_运动鞋革客户.md",
+          "score": 44.5472,
+          "hit": true,
+          "evidence": "LCS>=6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0168",
+          "title": "客户需求说明书(样例)：汽车内饰革水性化",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 17.4627,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0031",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 12.1595,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 51,
+      "instruction": "汽车内饰革领域客户的需求价格大概什么水平？需求量多大？",
+      "category": "市场分析",
+      "hit@1": false,
+      "hit@3": false,
+      "first_hit_rank": null,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0168",
+          "title": "客户需求说明书(样例)：汽车内饰革水性化",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 40.9727,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0153",
+          "title": "背景",
+          "doc_type": "文档",
+          "source": "02_研发项目/立项报告_高耐水解汽车革用湿法树脂.md",
+          "score": 23.6327,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "CK-0118",
+          "title": "汽车内饰革用聚氨酯树脂技术趋势",
+          "doc_type": "公开资料",
+          "source": "11_公开技术资料/literature.csv",
+          "score": 23.1344,
+          "hit": false,
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "idx": 52,
+      "instruction": "服装革领域客户的需求价格大概什么水平？需求量多大？",
+      "category": "市场分析",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0168",
+          "title": "客户需求说明书(样例)：汽车内饰革水性化",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_汽车革客户.md",
+          "score": 17.4627,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "CK-0166",
+          "title": "客户需求说明书(样例)：运动鞋面革高剥离树脂",
+          "doc_type": "文档",
+          "source": "03_客户需求/需求说明书样例_运动鞋革客户.md",
+          "score": 17.3316,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0031",
+          "title": "汇得 AI 辅助研发模拟数据集 v1.0｜数据规模(实际生成统计)",
+          "doc_type": "文档",
+          "source": "README.md",
+          "score": 12.1595,
+          "hit": true,
+          "evidence": "LCS>=6"
+        }
+      ]
+    },
+    {
+      "idx": 53,
+      "instruction": "哪些产品做的实验最多？",
+      "category": "研发管理",
+      "hit@1": false,
+      "hit@3": true,
+      "first_hit_rank": 3,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "CK-0149",
+          "title": "声明要点",
+          "doc_type": "文档",
+          "source": "模拟数据声明.md",
+          "score": 4.8383,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 2,
+          "chunk_id": "MD-0048",
+          "title": "模拟数据声明",
+          "doc_type": "文档",
+          "source": "模拟数据声明.md",
+          "score": 4.4476,
+          "hit": false,
+          "evidence": ""
+        },
+        {
+          "rank": 3,
+          "chunk_id": "MD-0040",
+          "title": "字段设计与使用逻辑｜products.csv 产品主数据",
+          "doc_type": "文档",
+          "source": "字段设计与使用逻辑.md",
+          "score": 4.0036,
+          "hit": true,
+          "evidence": "tags/keywords>=2(标签0+代码词0+判别词2)"
+        }
+      ]
+    }
+  ]
+}
