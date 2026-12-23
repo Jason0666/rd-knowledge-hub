@@ -25,10 +25,13 @@ set "PY=.venv\Scripts\python.exe"
 echo [run.bat] Checking dependencies...
 "%PY%" -c "import streamlit, pandas, yaml" >nul 2>nul
 if errorlevel 1 (
-    echo [run.bat] Installing deps, try vendor/ offline first...
-    "%PY%" -m pip install --no-index --find-links=vendor -r requirements.txt
+    echo [run.bat] Installing deps online ^(vendor/ wheels are cp39, Python 3.11 needs cp311^)...
+    "%PY%" -m pip install --upgrade pip setuptools "wheel<0.46"
+    "%PY%" -m pip install -r requirements.txt ^
+        -i https://pypi.tuna.tsinghua.edu.cn/simple ^
+        --trusted-host pypi.tuna.tsinghua.edu.cn
     if errorlevel 1 (
-        echo [run.bat] vendor offline install failed, try online...
+        echo [run.bat] mirror install failed, retry official PyPI...
         "%PY%" -m pip install -r requirements.txt
     )
 )

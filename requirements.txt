@@ -1,16 +1,18 @@
-# R&D Knowledge Hub - Python 3.9 compatible dependency list
-# Offline install:  pip install --no-index --find-links=vendor -r requirements.txt
-streamlit==1.12.0
-pandas==1.4.2
-numpy==1.23.5
-altair==4.2.2
-pyarrow==8.0.0
-protobuf==3.20.3
-openpyxl>=3.0.9
-PyYAML>=5.4
+# R&D Knowledge Hub - Python 3.11 compatible dependency list
+# 说明：vendor/ 内为 Python 3.9(cp39) 离线 wheel，在 Python 3.11 下无法安装；
+#       以下版本均提供 cp311 预编译 wheel，无需本地编译。
+# 在线安装：pip install -r requirements.txt
+streamlit==1.30.0
+pandas==2.2.3
+numpy==1.26.4
+altair==5.4.1
+pyarrow==17.0.0
+protobuf==4.25.5
+openpyxl==3.1.5
+PyYAML==6.0.2
 pdfplumber==0.10.4
 python-docx==1.2.0
 reportlab>=3.6.12
-pillow==9.1.1
+pillow==10.4.0
 scikit-learn==1.6.1
 requests>=2.28

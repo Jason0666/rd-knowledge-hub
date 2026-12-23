@@ -130,12 +130,14 @@ def main():
     logger.info("【步骤⑤】启动 Streamlit 看板 ...")
     port = args.port
     script = os.path.join(ROOT, "app", "main.py")
-    logger.info(f"看板地址: http://localhost:{port}")
+    logger.info(f"看板地址: http://localhost:{port}（局域网其他设备: http://<本机IP>:{port}）")
     # 用 subprocess 列表形式启动（不走 cmd /c）：避免 Windows 下 os.system
     # 对含引号路径的命令解析出错（文件名、目录名或卷标语法不正确）
     try:
         subprocess.run([sys.executable, "-m", "streamlit", "run", script,
-                        "--server.port", str(port), "--server.headless", "true"],
+                        "--server.port", str(port),
+                        "--server.address", "0.0.0.0",   # 监听所有网卡，允许同一 WiFi 下其他电脑访问
+                        "--server.headless", "true"],
                        check=False)
     except FileNotFoundError as e:
         logger.error(f"启动看板失败：{e}")
